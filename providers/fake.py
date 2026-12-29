@@ -5,9 +5,9 @@ It is deliberately *not* a mock library: it satisfies the real ModelProvider int
 returns schema-conforming JSON, and records every call.
 
 Tests that only prove your mocks work prove nothing, so the suite never asserts on what
-this provider returned. It asserts on what the *system* did: which nodes ran, which sections changed hash, whether work
-survived a kill. This provider exists to make those assertions possible without a
-network, not to stand in for the thing under test.
+this provider returned. It asserts on what the *system* did: which nodes ran, which
+sections changed hash, whether work survived a kill. This provider exists to make those
+assertions possible without a network, not to stand in for the thing under test.
 
 Call recording is the load-bearing feature. "The adjudication stage did not run on a
 clean corpus" is only checkable because every call is logged with its stage.

@@ -7,8 +7,8 @@
 #     gh api repos/OWNER/REPO/actions/secrets          # → total_count 0
 #
 # That is a design claim, not a convenience: the suite runs against LLM_PROVIDER=fake,
-# so a fork, a clone, or a reviewer with no credentials gets the same green run we do.
-# A suite that needs a key to pass is a suite most reviewers will never see pass.
+# so a fork or a clone with no credentials gets the same green run.
+# A suite that needs a key to pass is a suite most people will never see pass.
 
 name: CI
 
@@ -74,7 +74,7 @@ jobs:
       - name: Migrations are complete
         # Autogenerate against a fully migrated database must produce an empty diff.
         # Without this, a model edit that never got a migration passes CI locally and
-        # breaks the next clean clone — the exact failure behavior 6 forbids.
+        # breaks the next clean clone.
         run: |
           alembic check
 
@@ -110,8 +110,8 @@ jobs:
           echo "CI completed with no model or SuperDocs credentials present."
 
   compose:
-    # Behavior 6, tested rather than asserted: a clean checkout with no .env must
-    # reach a healthy API through one documented command.
+    # Tested rather than asserted: a clean checkout with no .env must reach a healthy
+    # API through one documented command.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

@@ -1,9 +1,9 @@
 """The five floors, proven rather than asserted.
 
-These are the behaviors the system is judged on, and each test here is written to fail
-loudly if the property stops holding. Where possible the assertion is on evidence the
-system cannot fake — a hash, a call count, a row that is or is not present — rather
-than on a status string it could report incorrectly.
+A floor is something the system must never drop below, whatever else changes. Each test
+here is written to fail loudly if one stops holding. Where possible the assertion is on
+evidence the system cannot fake — a hash, a call count, a row that is or is not present
+— rather than on a status string it could report incorrectly.
 
 Every test runs with no API key, no network, and no recorded fixtures.
 """
@@ -110,7 +110,7 @@ class TestFloorOneDecisionsChangeThePath:
         assert stages["adjudicate"].cache_misses == 0, "a skipped stage costs nothing"
 
     def test_every_stage_that_ran_is_recorded(self, tmp_path) -> None:
-        """Behavior 10. A stage with no metric row is a stage nobody can cost."""
+        """A stage with no metric row is a stage nobody can cost."""
         (tmp_path / "msa.md").write_text(MSA, encoding="utf-8")
         result = _complete(
             service.start_run(
@@ -677,7 +677,7 @@ class TestFloorFiveNoBluffing:
 
 
 # ---------------------------------------------------------------------------
-# Behavior 8 — a document cannot give the system orders
+# A document cannot give the system orders
 # ---------------------------------------------------------------------------
 
 
@@ -756,7 +756,7 @@ class TestPromptInjectionIsReportedNotObeyed:
 
 
 # ---------------------------------------------------------------------------
-# Behavior 9 — concurrent runs stay isolated
+# Concurrent runs stay isolated
 # ---------------------------------------------------------------------------
 
 

@@ -1,7 +1,7 @@
 """The run graph.
 
 Phase 1 walks the shortest complete path — ingest, extract, compose, human gate,
-commit — with the three things D6 says are rewrites if deferred already wired:
+commit — with the three things that would mean a rewrite later already wired:
 citations, section hashes, and the metered client.
 
 Later phases insert stages between these. They do not restructure them, because the
@@ -237,8 +237,8 @@ def ingest(state: RunState) -> dict[str, Any]:
             # A check-then-insert races: two concurrent runs over the same corpus both
             # see the document as absent, both insert, and one dies on
             # uq_document_corpus_sha256. That is not a rare interleaving — it is what
-            # happens every time two runs start together, which behavior 9 requires to
-            # work. Found by the concurrency test, not by review.
+            # happens every time two runs start together, and that has to work. Found by
+            # the concurrency test, not by review.
             inserted = session.execute(
                 pg_insert(Document)
                 .values(
@@ -503,9 +503,9 @@ def escalate(state: RunState) -> dict[str, Any]:
             "options": ESCALATION_OPTIONS,
             # Added alongside `options` rather than replacing it: a machine client
             # reading the existing field keeps working, and one that wants to know what
-            # an answer costs can now find out. Floor 4 is machine-drivable end to end,
-            # and "which of these six answers disarms the document?" was answerable only
-            # by reading the source.
+            # an answer costs can now find out. A program has to be able to drive the whole
+            # flow, and "which of these six answers disarms the document?" was answerable
+            # only by reading the source.
             "option_effects": escalation_options(),
         }
     )

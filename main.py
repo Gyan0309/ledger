@@ -4,9 +4,9 @@
 endpoints, and the startup wiring. Everything with real logic lives behind it:
 `api/` holds the routers, `services/` the orchestration, `domain/` the rules.
 
-An endpoint that returns a plausible shape backed by nothing is the "present and
-broken" failure the brief calls out, and is worse than an honestly absent route — so
-routes appear here only once the stages behind them exist.
+An endpoint that returns a plausible shape backed by nothing is present and broken,
+which is worse than an honestly absent route — so routes appear here only once the
+stages behind them exist.
 """
 
 from __future__ import annotations

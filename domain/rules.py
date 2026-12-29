@@ -1,4 +1,4 @@
-"""The rules engine — Stage A of the examine movement.
+"""The rules engine — Stage A.
 
 A contract playbook expressed as YAML. Adding a rule is a data change; adding a rule
 *kind* is a code change, and four kinds cover the playbook. That line is the whole

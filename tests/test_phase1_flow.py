@@ -107,7 +107,7 @@ class TestWalkingSkeleton:
         assert deliverable["rederived"] == len(deliverable["sections"])
 
     def test_stage_metrics_are_recorded_for_the_run(self, corpus_dir) -> None:
-        """Behavior 10 — cost and time are measured per stage, not estimated later."""
+        """Cost and time are measured per stage, not estimated later."""
         result = service.start_run(
             corpus_name=_unique("acme"),
             document_paths=[str(corpus_dir / "acme-msa.md")],
@@ -151,7 +151,7 @@ class TestIncrementalityProof:
 
         # And they must have been *carried forward*, not regenerated and coincidentally
         # matching. Regeneration that happens to agree still paid the cost, which is
-        # precisely the thing movement 3 claims not to do.
+        # precisely the thing this system claims not to do.
         assert second_deliverable["rederived"] == 0
         assert second_deliverable["carried_forward"] == len(second_deliverable["sections"])
 
@@ -191,7 +191,7 @@ class TestUnreadableDocumentsDegradeGracefully:
 
 
 class TestHumanGate:
-    """Floor 3: a real gate, driven entirely through the service layer."""
+    """A real gate, driven entirely through the service layer."""
 
     @pytest.fixture
     def parked_run(self, corpus_dir, tmp_path):

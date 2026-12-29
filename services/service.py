@@ -1,9 +1,9 @@
 """The service layer.
 
 REST lives on top of this, and the MCP surface will too. Neither contains logic, so
-the two cannot drift apart — there is nothing to drift *from*. That is also what makes
-behavior 4 honest: the machine path and the human path are the same code, not two
-implementations that happen to agree today.
+the two cannot drift apart — there is nothing to drift *from*. It also means the machine
+path and the human path are the same code, not two implementations that happen to agree
+today.
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ def get_checkpointer() -> PostgresSaver:
 
     A pool rather than a single connection because runs park at the human gate for
     arbitrary lengths of time, and concurrent runs must not queue behind each other —
-    behavior 9 requires they stay genuinely isolated.
+    they have to stay genuinely isolated.
 
     `autocommit=True` is required: PostgresSaver issues CREATE TABLE during setup()
     and expects its writes to land immediately rather than sit in a transaction the
@@ -100,7 +100,7 @@ def ensure_corpus(name: str) -> UUID:
     Insert-if-absent then read back, rather than check-then-insert. Two runs starting
     together on the same corpus both saw it as absent, both inserted, and one died on
     `corpus_name_key` — the same race as document ingestion, in the very first thing a
-    run does. Found by the behavior-9 test, which is the only thing that exercises two
+    run does. Found by the concurrency test, which is the only thing that exercises two
     runs starting at once.
     """
     with session_scope() as session:
@@ -175,8 +175,8 @@ def start_run(
             thread_id=thread_id or run_id,
         )
         with timed(logger, "run", run_id=run_id):
-            # `durability="sync"` is not the default, and behavior 2 does not survive
-            # the default.
+            # `durability="sync"` is not the default, and resuming after a kill does not
+            # survive the default.
             #
             # LangGraph persists checkpoints asynchronously unless told otherwise: the
             # next node starts while the previous one's checkpoint is still being
@@ -185,7 +185,7 @@ def start_run(
             # `compose` and a developer laptop resumable at `ingest`, having thrown away
             # four stages that had already run and already been metered.
             #
-            # "Resumes at the last node boundary" is the floor. A boundary that only
+            # "Resumes at the last node boundary" is the minimum. A boundary that only
             # usually survives is not one, and the failure is invisible: the run does
             # finish, just by re-doing work it claims not to re-do. Sync costs one
             # round-trip per node on a twelve-node graph.

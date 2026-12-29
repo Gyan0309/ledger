@@ -1,8 +1,8 @@
 """The MCP surface.
 
-Behavior 4 asks that another program can drive the whole flow — the human gate
-included — without anyone clicking through a UI. MCP is the shape SuperDocs uses
-itself, so this is that surface.
+Another program has to be able to drive the whole flow — the human gate included —
+without anyone clicking through a UI. MCP is how AI tools talk to other programs, so
+this is that surface.
 
 It is a **thin adapter over `services.service`, holding no logic of its own** — the
 same relationship `api/routes.py` has to the same module. That is the point rather
@@ -72,8 +72,8 @@ def _fail(message: str, *, invalid_params: bool = False) -> ToolError:
     actually recover from.
 
     Returning `{"error": ...}` instead would be worse than either. The caller here is a
-    model, and a dict is indistinguishable from a success with unusual data — floor 5
-    applies to this surface too: a success must mean the thing succeeded.
+    model, and a dict is indistinguishable from a success with unusual data. A success
+    must mean the thing succeeded.
 
     `invalid_params` is kept in the signature because the distinction between "you
     asked wrongly" and "we failed" is worth preserving in the message even though this

@@ -1,9 +1,9 @@
 """Stage C — verification. The anti-bluff mechanism (I5).
 
-The brief asks for *"a fresh pair of eyes — a verifier that is not the implementer
-catches what the author cannot."* This module is that second pair of eyes, and it is
-deliberately not the code that composed the register: it re-derives nothing and trusts
-nothing, it only checks that what the register asserts still resolves to something real.
+A verifier that is not the author catches what the author cannot. This module is that
+second pair of eyes, and it is deliberately not the code that composed the register: it
+re-derives nothing and trusts nothing, it only checks that what the register asserts
+still resolves to something real.
 
 Three checks, all deterministic, all runnable with no key:
 

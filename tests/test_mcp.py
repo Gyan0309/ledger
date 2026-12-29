@@ -1,4 +1,4 @@
-"""The MCP surface — behavior 4 in the shape SuperDocs uses itself.
+"""The MCP surface — another program drives the whole flow.
 
 These drive the server through a real `mcp.Client` over the protocol, not by calling
 the decorated functions directly. Calling the functions would prove the service layer
@@ -103,7 +103,7 @@ class TestTheSurfaceExists:
 
 class TestDrivingTheWholeFlow:
     async def test_a_machine_runs_the_entire_flow_including_the_gate(self, tmp_path) -> None:
-        """Behavior 4, proven over the actual protocol: no browser, no HTTP, no human.
+        """The whole flow, proven over the actual protocol: no browser, no HTTP, no human.
 
         The assertion that matters is not that it finished — it is that the gate was
         genuinely answered through this surface, per item, and that the verdicts

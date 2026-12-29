@@ -60,8 +60,8 @@ def session_scope() -> Iterator[Session]:
     """Transactional scope. Commits on success, rolls back on any exception.
 
     Never swallows the exception — a failed write must propagate, because a run that
-    reports success while its transaction rolled back is exactly the "success message
-    that does not mean what it says" failure this system is judged on (I5).
+    reports success while its transaction rolled back is a success message that does not
+    mean what it says (I5).
     """
     session = get_session_factory()()
     try:

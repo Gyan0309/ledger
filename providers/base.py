@@ -3,7 +3,7 @@
 Every model call in the system goes through this, for three reasons that all pay off
 later: swapping providers stays a config change, the test suite can substitute a
 deterministic stub and run with no key, and there is exactly one place to instrument
-for cost and latency (behavior 10).
+for cost and latency.
 """
 
 from __future__ import annotations

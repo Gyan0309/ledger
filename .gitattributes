@@ -7,7 +7,7 @@
 # printing anything useful, and `docker compose up` — the one documented command —
 # fails on a fresh clone while working perfectly in the repository it was built in.
 #
-# Caught by cloning the repo and running it as a reviewer would, not by any test.
+# Caught by cloning the repo fresh and running it, not by any test.
 
 * text=auto eol=lf
 

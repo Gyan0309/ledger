@@ -2,7 +2,7 @@
 
 A run whose process died has no way to say so. Its row stays `running` forever, so the
 API reports work in progress that nothing is progressing — the same class of untruth as
-a false success, and the one floor 5 forbids.
+a false success.
 
 Revision ID: b3f1c07ad2e4
 Revises: ce09d97cc5d2

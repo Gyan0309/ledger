@@ -1,14 +1,14 @@
 """SuperDocs client — upload, chat, approve, export.
 
-This is the editing surface for the register (decision D5). The canonical register
+This is the editing surface for the register. The canonical register
 stays ours: sectioned rows and content hashes in Postgres. SuperDocs renders it as a
 document and applies targeted edits to it, which is the thing SuperDocs is actually for
 — and it means an unreachable API degrades to a locally rendered document rather than
-taking a movement down with it.
+taking a run down with it.
 
 Nearly every non-obvious line here exists because of something that bit during
-integration. Each is commented where it bites; the reproductions are in the Task 2
-`BUGS.md`. The short version of what the task brief's cheat-sheet gets wrong:
+integration. Each is commented where it bites. The short version of what is easy to get
+wrong:
 
   * sync `/v1/chat` never returns a `job_id`, and `/approve` requires one — so with
     `ask_every_time` the sync path proposes changes it gives you no way to accept.
@@ -136,8 +136,8 @@ class ChatResult:
 def parse_embedded_json(raw: Any) -> Any:
     """Second-parse a field that arrives as a JSON-encoded string.
 
-    Worth being precise about *where* this applies, because it is not where the brief
-    points: `metadata.pending_changes[]` are already objects and need no second parse,
+    Worth being precise about *where* this applies, because it is not where you would
+    look: `metadata.pending_changes[]` are already objects and need no second parse,
     while `intermediate_responses[]` entries of type `proposed_change_batch` carry
     `content` as a JSON string. "Parse everything twice" and "parse nothing twice" are
     both wrong.
@@ -367,8 +367,8 @@ class SuperDocsClient:
     ) -> dict[str, Any]:
         """Approve or reject one proposed change.
 
-        `job_id` is required and the brief does not mention it; the 422 you get without
-        it does at least name both missing fields. The field is `change_id` singular —
+        `job_id` is required, which is easy to miss; the 422 you get without it does at
+        least name both missing fields. The field is `change_id` singular —
         batches go in `changes: [{change_id, approved, feedback}]`, not `change_ids`.
         """
         body: dict[str, Any] = {"job_id": job_id, "approved": approved}

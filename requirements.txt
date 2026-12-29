@@ -1,8 +1,8 @@
 # Core runtime.
 #
 # Pins are exact so a clone in three weeks builds the system we tested, not whatever
-# resolved that morning. Behavior 6 is "fresh clone to working system"; a floating
-# pin is how that promise quietly stops being true.
+# resolved that morning. A fresh clone has to just work, and a floating pin is
+# how that quietly stops being true.
 #
 # Every version below was resolved against PyPI and installed successfully on
 # 2026-08-15 — none are from memory.
@@ -37,8 +37,7 @@ httpx==0.28.1
 PyYAML==6.0.3
 pypdf==6.4.0
 
-# The MCP surface (mcp_server.py). Behavior 4's strongest shape, and the one SuperDocs
-# uses itself. 2.x renamed a good deal from 1.x — `MCPServer` replaces `FastMCP`,
-# fields are snake_case, and tool failures are `ToolError` while `MCPError` tears down
+# The MCP surface (mcp_server.py). 2.x renamed a good deal from 1.x — `MCPServer`
+# replaces `FastMCP`, fields are snake_case, and tool failures are `ToolError` while `MCPError` tears down
 # the session — so the major version here is load-bearing, not cosmetic.
 mcp==2.0.0

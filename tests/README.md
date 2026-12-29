@@ -5,7 +5,7 @@ docker compose up -d db
 pytest
 ```
 
-**179 tests. No API key, no network, no recorded fixtures.** CI holds no secrets at all
+**435 tests. No API key, no network, no recorded fixtures.** CI holds no secrets at all
 — there is no `secrets.` reference in the workflow and no repository secret for it to
 read, so a fork gets the same green run.
 
@@ -29,7 +29,7 @@ So the assertions are about what the *system* did, never about what the model sa
 Every one of those is checkable without a model, because every one of them is a fact
 about the system's own behaviour.
 
-The offline provider (`ledger.providers.fake`) exists to make that possible. It is not
+The offline provider (`providers.fake`) exists to make that possible. It is not
 a mock library: it satisfies the real `ModelProvider` interface, returns
 schema-conforming JSON, draws its quotes and values from the actual source text so
 citations genuinely resolve, and records every call so "that stage did not run" is
@@ -52,7 +52,7 @@ checkable.
 | `test_phase4_verify.py` | Stage C, and that a failure **blocks** the run |
 | `test_phase5_watcher.py` | Folder watching, by content hash |
 | `test_phase5_changes.py` | The change ledger — what moved and why |
-| `test_floors.py` | The five floors, plus injection and concurrency |
+| `test_floors.py` | The five floors (what must always hold), plus injection and concurrency |
 
 Tests needing a live Postgres are marked `integration` and **skip with a usable
 message** rather than erroring, so `pytest` on a laptop with nothing running still
@@ -94,7 +94,7 @@ Listed because it is the honest measure of whether a suite is worth its weight:
 
 - **Concurrent runs crashed on ingestion.** Two runs over one corpus both checked
   "document absent", both inserted, one died on a unique constraint. Found by the
-  behavior-9 test on its first execution.
+  concurrency test on its first execution.
 - **`resolve_citation("")` returned a span** — `"x".find("")` is `0`, so an empty quote
   "resolved" to a zero-length span while reporting success.
 - **Facts were re-minted with fresh IDs every run**, so nothing could ever be carried

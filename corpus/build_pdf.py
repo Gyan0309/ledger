@@ -1,7 +1,7 @@
 """Generate the PDF document in the seed corpus.
 
 The corpus is committed as files, but a committed binary nobody can regenerate is
-opaque — a reviewer cannot see what is in it, and a change means hand-editing a blob.
+opaque — nobody can see what is in it, and a change means hand-editing a blob.
 So the source text lives here in plain sight and the PDF is built from it.
 
 Deliberately dependency-free: this writes the PDF structure directly rather than

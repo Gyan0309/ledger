@@ -1,8 +1,7 @@
 """REST surface — a thin adapter over `ledger.service`, holding no logic of its own.
 
 Every operation a human can perform through the UI is reachable here, gate included.
-That is behavior 4: another program can drive the entire flow end to end without
-touching a browser.
+So another program can drive the entire flow end to end without touching a browser.
 """
 
 from __future__ import annotations
@@ -69,9 +68,9 @@ def decide(run_id: str, request: DecisionsRequest) -> dict[str, Any]:
 def resume(run_id: str) -> dict[str, Any]:
     """Continue a run whose process was killed, from its last checkpoint.
 
-    Floor 2 is "kill it and start it again". Without this the only recovery was to
-    start a *new* run over the same corpus and let the cache absorb the cost — which
-    loses no work, but abandons the run that was interrupted and leaves it saying
+    You have to be able to kill it and start it again. Without this the only recovery
+    was to start a *new* run over the same corpus and let the cache absorb the cost —
+    which loses no work, but abandons the run that was interrupted and leaves it saying
     `running` forever.
     """
     try:

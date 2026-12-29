@@ -3,14 +3,14 @@
 It does three jobs that would otherwise be scattered and inconsistent:
 
   1. Content-addressed caching, which makes resumption after a kill nearly free
-  2. Per-stage cost and latency accounting (behavior 10)
+  2. Per-stage cost and latency accounting
   3. The evidence for "an update costs like an update" — cache hits are counted, so
      the claim is measured rather than asserted
 
 Point 3 is the one that matters most. A resume that correctly skipped completed work
 and a resume that silently redid everything both finish successfully and produce the
 same output. Only the hit count distinguishes them, which means without this the
-central claim of movement 3 is untestable.
+claim in point 3 is untestable.
 """
 
 from __future__ import annotations
@@ -157,9 +157,9 @@ class MeteredClient:
         """
         tally = self.tallies.get(stage) or StageTally(stage=stage)
 
-        # The line that carries behavior 10. Everything needed to answer "what did
-        # this stage cost, and did resumption actually save anything" is here, so the
-        # claim can be checked from a log tail without opening the database.
+        # Everything needed to answer "what did this stage cost, and did resumption
+        # actually save anything" is here, so the claim can be checked from a log tail
+        # without opening the database.
         log(
             logger,
             logging.INFO,

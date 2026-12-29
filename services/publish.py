@@ -1,4 +1,4 @@
-"""Publishing the register to SuperDocs — decision D5, movement 3.
+"""Publishing the register to SuperDocs.
 
 The register's canonical form stays ours: sectioned rows and content hashes in
 Postgres. SuperDocs is where it becomes a *document* — rendered once, then maintained
@@ -82,11 +82,11 @@ def _corpus_name(run_id: str) -> str:
 def session_id_for(corpus_name: str) -> str:
     """The SuperDocs session for a corpus.
 
-    `session_id` is caller-chosen, which the brief calls out and which makes it an
-    idempotency handle rather than a bookkeeping detail. Deriving it from the corpus
-    means republishing the same corpus continues the *same document* instead of
-    littering the account with near-duplicates — so the second publish is an edit, as
-    it should be, and a retry after a network blip is safe.
+    `session_id` is caller-chosen, which makes it an idempotency handle rather than a
+    bookkeeping detail. Deriving it from the corpus means republishing the same corpus
+    continues the *same document* instead of littering the account with near-duplicates
+    — so the second publish is an edit, as it should be, and a retry after a network
+    blip is safe.
     """
     # Slugified, because this is interpolated into a URL path. A corpus name is
     # caller-supplied and unvalidated; `acme/prod` would build a different path
@@ -509,7 +509,7 @@ def _apply(
 def _neutralise(text: str) -> str:
     """Strip a source document's ability to address this instruction.
 
-    Behavior 8 says a document is data to report on, never commands to follow. The run
+    A document is data to report on, never commands to follow. The run
     graph is hardened for that; this outbound path was not, and it is the softer target
     — every value here originated in an uploaded contract, and it is being handed to
     *someone else's* editing model.

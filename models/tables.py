@@ -428,7 +428,7 @@ class Run(Base):
     )
     status: Mapped[str] = mapped_column(String(30), nullable=False, default="running")
 
-    # There is no separate "incremental mode" (D6). Mode is a label for humans; the
+    # There is no separate "incremental mode". Mode is a label for humans; the
     # code path is identical, and a full run is the case where every section happens
     # to be invalid.
     mode: Mapped[str] = mapped_column(String(20), nullable=False, default="incremental")
@@ -482,9 +482,9 @@ class Decision(Base):
 
 
 class StageMetric(Base):
-    """Behavior 10. Populated for every stage of every run, including stages that were
-    skipped — a skipped stage with zero cost is itself the evidence that the graph
-    took a different path."""
+    """Cost and time per stage. Populated for every stage of every run, including stages
+    that were skipped — a skipped stage with zero cost is itself the evidence that the
+    graph took a different path."""
 
     __tablename__ = "stage_metric"
 

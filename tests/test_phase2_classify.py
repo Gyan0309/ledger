@@ -1,6 +1,6 @@
 """Phase 2: classification and its escalation branch.
 
-Floor 1 asks that decisions genuinely change the path. The way to show that is not to
+Decisions have to genuinely change the path. The way to show that is not to
 assert the happy path works — it is to force the *alternate* branch and prove the
 graph went somewhere else.
 """

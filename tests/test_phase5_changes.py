@@ -9,7 +9,7 @@ updates, and the claim under examination is not "it still works" but:
 
 That last distinction is the one worth being pedantic about. A system that regenerates
 everything and happens to produce the same bytes passes a naive hash check while paying
-full price — which is exactly the thing movement 3 claims not to do.
+full price — which is exactly the thing this system claims not to do.
 """
 
 from __future__ import annotations

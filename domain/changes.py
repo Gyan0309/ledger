@@ -1,7 +1,7 @@
 """The change ledger: what changed, when, and because of which source.
 
-Movement 3 asks the system to prove that an update cost like an update. The proof has
-two halves, and this module is the second:
+The system has to prove that an update cost like an update. The proof has two halves,
+and this module is the second:
 
   *Nothing else changed* — a hash comparison, already guaranteed by construction in
   `compose.py`, where a carried-forward section copies its predecessor's content and

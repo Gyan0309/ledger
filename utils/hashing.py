@@ -3,8 +3,8 @@
 Every "nothing else changed" claim in this system bottoms out here, so the rules are
 strict: hashes are computed over normalized content, and the normalization is boring
 and total. A hash that changes because trailing whitespace changed would make the
-central proof of movement 3 useless — it would report churn on every run and nobody
-would trust it by the third demo.
+whole proof useless — it would report churn on every run, and soon nobody would trust
+it.
 """
 
 from __future__ import annotations

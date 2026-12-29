@@ -2,9 +2,8 @@
 
 Two decisions shape this module, and both come from what these logs are actually for.
 
-**Every line carries its run id.** Behavior 9 requires concurrent runs to stay
-isolated, and the first thing anyone does when investigating a concurrency problem is
-read the logs. Interleaved lines from two runs with no way to tell them apart make
+**Every line carries its run id.** Concurrent runs have to stay isolated, and the
+first thing anyone does when investigating a concurrency problem is read the logs. Interleaved lines from two runs with no way to tell them apart make
 that investigation impossible — so the run id rides in a contextvar and is stamped
 onto every record automatically, rather than depending on each call site to remember
 to pass it.

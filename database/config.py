@@ -1,9 +1,8 @@
 """Configuration. Everything that could reasonably differ between environments lives
 here and arrives from the environment — model IDs included.
 
-"Configuration over code" is one of the behaviors this build is judged on, so the test
-is concrete: swapping the model, the provider, or the database must never require
-editing a Python file.
+"Configuration over code" matters here, so the test is concrete: swapping the model,
+the provider, or the database must never require editing a Python file.
 """
 
 from __future__ import annotations
@@ -50,7 +49,7 @@ class Settings(BaseSettings):
         "gemini-flash-lite-latest,gemini-3-flash-preview,gemini-flash-latest"
     )
 
-    # --- SuperDocs, the editing surface for the register (D5) ----------------
+    # --- SuperDocs, the editing surface for the register ---------------------
     # Optional by design. Absent, the register still renders and exports locally;
     # publishing is the only thing that becomes unavailable, and it says so rather
     # than failing obscurely. Nothing in the test suite needs this.

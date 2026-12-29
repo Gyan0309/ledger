@@ -1,4 +1,4 @@
-"""Publishing the register to SuperDocs (D5).
+"""Publishing the register to SuperDocs.
 
 The claim under test is the same one the rest of the system makes, aimed at someone
 else's API: **a second publish edits only the sections that moved.** A publish that
@@ -567,7 +567,7 @@ class TestVerifyingTheWrite:
 
 
 class TestADocumentCannotSteerTheEdit:
-    """Behavior 8, on the outbound path.
+    """A document cannot give orders on the way out either.
 
     Every value in an instruction originated in an uploaded contract, and it is being
     handed to *someone else's* editing model. The run graph was hardened for this; this

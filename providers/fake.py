@@ -1,12 +1,11 @@
 """Deterministic provider. No key, no network, same answer every time.
 
-This is what lets the entire test suite run on a clean CI runner holding no secrets
-(behavior 7). It is deliberately *not* a mock library: it satisfies the real
-ModelProvider interface, returns schema-conforming JSON, and records every call.
+This is what lets the entire test suite run on a clean CI runner holding no secrets.
+It is deliberately *not* a mock library: it satisfies the real ModelProvider interface,
+returns schema-conforming JSON, and records every call.
 
-The brief is pointed about this — "tests that only prove your mocks work do not
-count" — so the suite never asserts on what this provider returned. It asserts on
-what the *system* did: which nodes ran, which sections changed hash, whether work
+Tests that only prove your mocks work prove nothing, so the suite never asserts on what
+this provider returned. It asserts on what the *system* did: which nodes ran, which sections changed hash, whether work
 survived a kill. This provider exists to make those assertions possible without a
 network, not to stand in for the thing under test.
 
